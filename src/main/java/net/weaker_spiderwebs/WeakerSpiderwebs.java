@@ -27,20 +27,20 @@ public final class WeakerSpiderwebs implements ModInitializer {
                                       java.util.function.Consumer<net.minecraft.network.chat.Component> feedback) {
         Runnable save = () -> {
             if (server != null && (!server.isSingleplayer() || !handlers.containsKey(server))) {
-                feedback.accept(net.minecraft.network.chat.Component.literal(PREFIX
-                        + "Config was not saved because the singleplayer world is no longer active."));
+                feedback.accept(net.minecraft.network.chat.Component.literal(
+                        "Config was not saved because the singleplayer world is no longer active."));
                 return;
             }
             try {
                 ModConfig.save(configPath(), delay);
                 if (server != null) handlers.put(server, new WebBreakingHandler(delay));
-                feedback.accept(net.minecraft.network.chat.Component.literal(PREFIX
-                        + "Config saved. breakSpiderwebDelay: " + delay + " ms."
+                feedback.accept(net.minecraft.network.chat.Component.literal(
+                        "Config saved. breakSpiderwebDelay: " + delay + " ms."
                         + (server == null ? " Applies when you open a singleplayer world." : " Applied to this world.")));
             } catch (java.io.IOException | RuntimeException exception) {
                 LOGGER.warn(PREFIX + "Could not save config; the active configuration remains unchanged.", exception);
-                feedback.accept(net.minecraft.network.chat.Component.literal(PREFIX
-                        + "Could not save config. The active configuration remains unchanged. Check the config file."));
+                feedback.accept(net.minecraft.network.chat.Component.literal(
+                        "Could not save config. The active configuration remains unchanged. Check the config file."));
             }
         };
         if (server == null) save.run();

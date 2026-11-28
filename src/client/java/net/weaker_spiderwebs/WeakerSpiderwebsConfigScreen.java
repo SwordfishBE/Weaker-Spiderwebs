@@ -12,14 +12,14 @@ final class WeakerSpiderwebsConfigScreen {
     static Screen create(Screen parent) {
         var minecraft = Minecraft.getInstance();
         if (minecraft.getConnection() != null && !minecraft.hasSingleplayerServer()) {
-            return notice(parent, "[Weaker Spiderwebs] Multiplayer uses the server configuration. "
+            return notice(parent, "Multiplayer uses the server configuration. "
                     + "Edit the server file and use /weaker_spiderwebs reload there.");
         }
         final int initial;
         try {
             initial = WeakerSpiderwebs.delayForEditing();
         } catch (java.io.IOException | RuntimeException exception) {
-            return notice(parent, "[Weaker Spiderwebs] Cannot open config. The existing file has been preserved. "
+            return notice(parent, "Cannot open config. The existing file has been preserved. "
                     + "Fix config/weaker_spiderwebs.json first.");
         }
         int[] draft = {initial};

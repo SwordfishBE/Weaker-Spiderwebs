@@ -13,13 +13,13 @@ public final class WeakerSpiderwebsModMenu implements ModMenuApi {
         if (!FabricLoader.getInstance().isModLoaded("cloth-config")) {
             return parent -> new AlertScreen(() -> Minecraft.getInstance().setScreenAndShow(parent),
                     Component.literal("Weaker Spiderwebs"), Component.literal(
-                    "[Weaker Spiderwebs] Install Cloth Config for Minecraft 26.4 to edit the configuration here. "
+                    "Install Cloth Config for Minecraft 26.4 to edit the configuration here. "
                             + "You can also edit config/weaker_spiderwebs.json."));
         }
         if (!hasCompatibleClothConfig()) {
             return parent -> new AlertScreen(() -> Minecraft.getInstance().setScreenAndShow(parent),
                     Component.literal("Weaker Spiderwebs"), Component.literal(
-                    "[Weaker Spiderwebs] This menu requires Cloth Config for Minecraft 26.4. "
+                    "This menu requires Cloth Config for Minecraft 26.4. "
                             + "The installed older version cannot render this screen safely. "
                             + "Until it is updated, edit config/weaker_spiderwebs.json and use /weaker_spiderwebs reload."));
         }

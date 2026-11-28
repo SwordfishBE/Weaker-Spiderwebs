@@ -8,6 +8,8 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.permissions.PermissionCheck;
+import net.minecraft.server.permissions.Permissions;
 
 final class ReloadCommand {
     private ReloadCommand() {}
@@ -15,7 +17,7 @@ final class ReloadCommand {
     static void register(CommandDispatcher<CommandSourceStack> dispatcher, Path path,
                          BiConsumer<MinecraftServer, ModConfig> apply) {
         dispatcher.register(Commands.literal(WeakerSpiderwebs.MOD_ID)
-                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                .requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER)))
                 .then(Commands.literal("reload").executes(context -> {
                     CommandSourceStack source = context.getSource();
                     ModConfig config;
